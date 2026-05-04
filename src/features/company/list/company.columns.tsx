@@ -12,6 +12,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import type { Company } from '@/model/company.types';
+import { getStatusLabel } from '@/shared/statusLabels';
 
 type Handlers = {
   onView?: (item: Company) => void;
@@ -79,12 +80,12 @@ export function createCompanyColumns({
     },
     {
       accessorKey: 'status',
-      header: 'Status',
+      header: 'Trạng thái / Status',
       cell: (info) => {
         const value = info.getValue<Company['status']>();
         return (
           <Badge variant={value === 'ACTIVE' ? 'default' : 'secondary'}>
-            {value}
+            {getStatusLabel(value)}
           </Badge>
         );
       },

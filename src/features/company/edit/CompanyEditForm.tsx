@@ -17,6 +17,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import type { Company } from '@/model/company.types';
+import { getStatusLabel } from '@/shared/statusLabels';
 
 export type CompanyFormValues = {
   code: string;
@@ -162,7 +163,7 @@ export function CompanyEditForm({
           name="status"
           children={(field) => (
             <Field>
-              <FieldLabel htmlFor={field.name}>Status</FieldLabel>
+              <FieldLabel htmlFor={field.name}>Trạng thái / Status</FieldLabel>
               <FieldContent>
                 <Select
                   value={field.state.value}
@@ -178,8 +179,12 @@ export function CompanyEditForm({
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="ACTIVE">ACTIVE</SelectItem>
-                    <SelectItem value="INACTIVE">INACTIVE</SelectItem>
+                    <SelectItem value="ACTIVE">
+                      {getStatusLabel('ACTIVE')}
+                    </SelectItem>
+                    <SelectItem value="INACTIVE">
+                      {getStatusLabel('INACTIVE')}
+                    </SelectItem>
                   </SelectContent>
                 </Select>
               </FieldContent>

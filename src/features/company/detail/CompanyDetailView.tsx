@@ -6,6 +6,7 @@ import {
   CardFooter,
 } from '@/components/ui/card';
 import type { Company } from '@/model/company.types';
+import { getStatusLabel } from '@/shared/statusLabels';
 
 type Props = {
   item: Company;
@@ -21,10 +22,10 @@ export function CompanyDetailView({ item, onClose, onEdit }: Props) {
         <DetailRow label="Name" value={item.name} />
         <DetailRow label="Tax code" value={item.taxCode ?? '—'} />
         <DetailRow
-          label="Status"
+          label="Trạng thái / Status"
           value={
             <Badge variant={item.status === 'ACTIVE' ? 'default' : 'secondary'}>
-              {item.status}
+              {getStatusLabel(item.status)}
             </Badge>
           }
         />
