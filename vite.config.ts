@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import path from 'node:path';
 
-const API_TARGET = process.env.VITE_API_TARGET ?? 'http://localhost:4000';
+const API_TARGET = process.env.VITE_API_TARGET ?? 'http://localhost:8080';
 
 export default defineConfig({
   plugins: [tailwindcss(), react()],
@@ -18,6 +18,12 @@ export default defineConfig({
       '/api': {
         target: API_TARGET,
         changeOrigin: true,
+        headers: { origin: API_TARGET },
+      },
+      '/management': {
+        target: API_TARGET,
+        changeOrigin: true,
+        headers: { origin: API_TARGET },
       },
     },
   },
